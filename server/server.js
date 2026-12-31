@@ -5,6 +5,8 @@ import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 
+import userRoutes from "./routes/userRoutes.js";
+import roleRoutes from "./routes/roleRoutes.js";
 import clientRoutes from "./routes/clientRoutes.js";
 import companyRoutes from "./routes/companyRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
@@ -52,6 +54,8 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 // Register all API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/roles", roleRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/candidates", candidateRoutes);
 app.use("/api/candidate-database", candidateDatabaseRoutes);
