@@ -24,7 +24,12 @@ const userSchema = new mongoose.Schema(
     role: {
       type: String,
       default: "Recruiter",
-      default: "recruiter",
+      trim: true,
+    },
+    status: {
+      type: String,
+      enum: ["Active", "Inactive"],
+      default: "Active",
     },
     profilePicture: {
       type: String,
