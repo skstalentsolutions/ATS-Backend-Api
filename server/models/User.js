@@ -23,7 +23,7 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["admin", "recruiter", "interviewer", "candidate", "Admin", "Recruiter", "Manager", "HR Executive"],
+      default: "Recruiter",
       default: "recruiter",
     },
     profilePicture: {
