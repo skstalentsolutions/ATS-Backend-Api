@@ -1,8 +1,8 @@
-const express = require("express");
-const router = express.Router();
-const Role = require("../models/Role");
+import express from "express";
+import Role from "../models/Role.js";
 
-// GET all roles
+const router = express.Router();
+
 router.get("/", async (req, res) => {
   try {
     const roles = await Role.find().sort({ createdAt: 1 });
@@ -12,7 +12,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// CREATE new role
 router.post("/", async (req, res) => {
   try {
     const { name, description, status, permissions } = req.body;
@@ -35,12 +34,9 @@ router.post("/", async (req, res) => {
   }
 });
 
-// UPDATE role or permissions
 router.put("/:id", async (req, res) => {
   try {
-    const updated = await Role.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-    });
+    const updated = await Role.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!updated) return res.status(404).json({ message: "Role not found" });
     res.json(updated);
   } catch (err) {
@@ -48,7 +44,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// DELETE role
 router.delete("/:id", async (req, res) => {
   try {
     const deleted = await Role.findByIdAndDelete(req.params.id);
@@ -59,4 +54,4 @@ router.delete("/:id", async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;
