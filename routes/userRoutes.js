@@ -1,9 +1,9 @@
-const express = require("express");
-const router = express.Router();
-const bcrypt = require("bcryptjs");
-const User = require("../models/User");
+import express from "express";
+import bcrypt from "bcryptjs";
+import User from "../models/User.js";
 
-// GET all users
+const router = express.Router();
+
 router.get("/", async (req, res) => {
   try {
     const users = await User.find().select("-password").sort({ createdAt: -1 });
@@ -13,7 +13,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// CREATE new user
 router.post("/", async (req, res) => {
   try {
     const { name, email, phone, role, department, password, status } = req.body;
@@ -47,7 +46,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-// UPDATE user
 router.put("/:id", async (req, res) => {
   try {
     const { name, email, phone, role, department, password, status } = req.body;
@@ -76,7 +74,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// DELETE user
 router.delete("/:id", async (req, res) => {
   try {
     const deleted = await User.findByIdAndDelete(req.params.id);
@@ -87,4 +84,4 @@ router.delete("/:id", async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;
