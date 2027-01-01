@@ -107,6 +107,12 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    twoFactorOtp: { 
+      type: String 
+    },
+    twoFactorOtpExpires: { 
+      type: Date 
+    },
     sessionTimeout: {
       type: String,
       default: "30 Minutes",
