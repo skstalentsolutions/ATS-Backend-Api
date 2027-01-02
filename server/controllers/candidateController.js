@@ -142,9 +142,14 @@ export const getCandidates = async (req, res) => {
       filter.source = source;
     }
 
-    if (recruiter && recruiter !== "all" && recruiter !== "All Recruiters") {
-      filter.recruiter = recruiter;
+        if (recruiter && recruiter !== "all" && recruiter !== "All Recruiters") {
+      filter.$or = [
+        ...(filter.$or || []),
+        { recruiter: recruiter },
+        { recruiterEmail: recruiter },
+      ];
     }
+
 
     const candidates = await Candidate.find(filter).sort({ createdAt: -1 });
     res.json(candidates);
