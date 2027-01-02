@@ -29,6 +29,7 @@ const notificationSchema = new mongoose.Schema(
     },
     type: {
       type: String,
+      enum: ["candidate", "interview", "offer", "job", "whatsapp", "report", "system"],
       default: "system",
     },
     isRead: {
@@ -40,6 +41,19 @@ const notificationSchema = new mongoose.Schema(
       default: false,
     },
     actionUrl: {
+      type: String,
+      default: "",
+    },
+    // Role-based scoping fields
+    recruiter: {
+      type: String,
+      default: "",
+    },
+    recruiterEmail: {
+      type: String,
+      default: "",
+    },
+    recruiterId: {
       type: String,
       default: "",
     },
