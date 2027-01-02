@@ -3,6 +3,8 @@ import Candidate from "../models/Candidate.js";
 import { v2 as cloudinary } from "cloudinary";
 import dotenv from "dotenv";
 import { parseResumeFromBuffer } from "../utils/resumeParser.js";
+import { pushNotification } from "./notificationController.js";
+
 
 dotenv.config();
 
